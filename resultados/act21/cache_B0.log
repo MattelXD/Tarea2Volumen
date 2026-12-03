@@ -1,0 +1,4 @@
+paquetes procesados: 13617893   D = 120.000 s   T = 60 s   Q = 3
+comparaciones emitidas: 1 (ejecucion detenida antes del final)
+k=512 sigma=1 B=0  phi_B=1.0000  throughput=79165 paq/s (172.02 s)
+memoria del algoritmo: 2k doubles = 8192 B + cache 0 B = 8.0 KiB

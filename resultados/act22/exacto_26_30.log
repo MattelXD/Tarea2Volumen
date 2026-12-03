@@ -1,0 +1,5 @@
+traza26.bin: 102202137 paquetes, D=899.927 s, Q=15 intervalos (ceil(D/T)=15), 14891478 IPs distintas
+traza30.bin: 93170763 paquetes, D=899.932 s, Q=15 intervalos (ceil(D/T)=15), 21709011 IPs distintas
+intervalos cerrados en ambas trazas: 14
+trazas completas: NA=102202137 NB=93170763  L=195036458  r=0.9983  |NA-NB|=9031374
+top 20 IPs de destino aportan 34.5 % de L

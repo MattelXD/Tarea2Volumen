@@ -1,0 +1,3 @@
+AVISO: semillas distintas; el resultado no es un estimador valido.
+k=512 T=60 s sigma=42/43 | intervalos: A=16 B=15, comparados (cerrados en ambos)=14
+trazas completas: NA=103704262 NB=102202137  Lhat=213026718.2  rhat=1.0346  |NA-NB|=1502125

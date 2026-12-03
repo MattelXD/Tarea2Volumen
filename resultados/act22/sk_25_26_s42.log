@@ -1,0 +1,2 @@
+k=512 T=60 s sigma=42/42 | intervalos: A=16 B=15, comparados (cerrados en ambos)=14
+trazas completas: NA=103704262 NB=102202137  Lhat=195625524.0  rhat=0.9501  |NA-NB|=1502125

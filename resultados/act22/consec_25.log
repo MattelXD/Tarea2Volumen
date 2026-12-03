@@ -1,0 +1,5 @@
+paquetes leidos : 103704262
+duracion D      : 900.054 s
+T = 60 s -> Q = ceil(D/T) = 16 intervalos
+comparaciones   : 14 (esperadas Q-2 = 14) OK
+memoria tablas  : pico 2342950 entradas (actual+anterior) ~ 89.4 MiB

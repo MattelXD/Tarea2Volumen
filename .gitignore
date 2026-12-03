@@ -1,0 +1,4 @@
+*.bin
+*.pcap*
+venv*/
+*.exe

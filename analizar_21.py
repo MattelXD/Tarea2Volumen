@@ -102,7 +102,7 @@ for a, T in zip(axs, Ts):
     a.plot(t_min, agg["mean"].to_numpy(), "r.-", lw=1, label=f"r estimado (k={kmax}, media de semillas)")
     a.fill_between(t_min.to_numpy(), agg["min"].to_numpy(), agg["max"].to_numpy(), color="r", alpha=.2, label="min-max entre semillas")
     a.set_ylabel(f"T={T} s"); a.set_ylim(0, 1); a.grid(alpha=.3)
-axs[0].legend(fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(.5, 1.45))
+axs[0].legend(fontsize=13, ncol=3, loc="upper center", bbox_to_anchor=(.5, 1.3))
 axs[-1].set_xlabel("minutos desde el inicio de la traza (centro del intervalo)")
 plt.tight_layout(); plt.savefig(f"{D}/fig_r.png", dpi=150); plt.close()
 print("listo ->", D)

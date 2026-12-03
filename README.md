@@ -87,6 +87,7 @@ make clean      # borra ejecutables y archivos temporales de las pruebas
 |---|---|
 | `experimentos_21.sh` | Todos los experimentos de la Actividad 2.1 (60 corridas de error, referencia exacta y medición del caché). |
 | `analizar_21.py` | Tablas y figuras de la Actividad 2.1. |
+| `reproducir.sh` | Ejecuta todo el procedimiento (conversión, pruebas, verificaciones, 2.1 y 2.2) sin intervención manual. |
 | `experimentos_22.sh` | Todos los experimentos de la Actividad 2.2. |
 | `analizar_22.py` | Tablas y figuras de la Actividad 2.2. |
 | `test_exacta.py` | Prueba de `exacta` contra un cálculo independiente en Python (traza sintética). |
@@ -131,7 +132,7 @@ Orden recomendado, desde la raíz del repositorio y con las trazas convertidas (
 
 ```bash
 make test
-./verificar | tee resultados/verificacion.txt    # crear antes: mkdir -p resultados
+mkdir -p resultados && ./verificar | tee resultados/verificacion.txt
 ```
 
 `make test` corre `verificar`, `test_exacta.py` y `test_dias.py`. Debe terminar con `TODO OK` / `RESULTADO: OK`.
@@ -165,13 +166,26 @@ python3 analizar_22.py resultados/act22
 
 Variables opcionales de `experimentos_22.sh`: `T`, `K`, `B`, `SEMILLAS`, `NPROC`.
 
-> Nota: un `reproducir.sh` que encadene los pasos 6.1 a 6.4 está **pendiente de agregar** a este repositorio. Hasta entonces, los comandos de esta sección son el procedimiento completo.
+### 6.5 Todo de una vez: `reproducir.sh`
+
+En un repositorio recién clonado y con los tres `.pcap.gz` en la raíz (o en la carpeta indicada por `TRAZAS_DIR`), un solo comando ejecuta los pasos 2 a 6.4, sin intervención manual:
+
+```bash
+./reproducir.sh                    # o: bash reproducir.sh
+TRAZAS_DIR=/ruta/a/trazas ./reproducir.sh
+```
+
+Pasos que realiza, en orden: versiones de las herramientas, entorno de Python (crea `venv/` desde `requirements.txt` si faltan las librerías), compilación, conversión de las trazas con `pcap2bin` (se reutilizan los `.bin` ya existentes; `FORZAR_CONVERSION=1` los rehace), pruebas con datos sintéticos, verificaciones sobre la traza real (caché con `T = 10` s, referencia exacta y guardado de sketches sobre una traza recortada), Actividad 2.1 y Actividad 2.2. Escribe además `resultados/versiones.txt` y `resultados/tiempos.txt` con el tiempo de cada paso.
+
+Variables opcionales: `TRAZAS_DIR`, `FORZAR_CONVERSION`, `SEMILLAS_21`, `SEMILLAS_22`, `NPROC`, `TEST_SKETCHIO_PKTS`.
 
 ## 7. Resultados: dónde quedan
 
 | Ruta | Contenido |
 |---|---|
 | `resultados/verificacion.txt` | salida de `./verificar` |
+| `resultados/verif_cache_real.txt`, `test_sketchio.txt`, `pruebas_sinteticas.txt` | verificación del caché con la traza real, de los sketches guardados y de las pruebas sintéticas |
+| `resultados/versiones.txt`, `tiempos.txt` | versiones de las herramientas y tiempo de cada paso de `reproducir.sh` |
 | `resultados/act21/exacto_T*.csv` y `.log` | referencia exacta por T, con `D`, `Q` y memoria de la tabla |
 | `resultados/act21/sk_T*_k*_s*.csv` y `.log` | sketch por T, k y semilla |
 | `resultados/act21/cache_B*.log` | `φ_B` y throughput por tamaño de caché |
@@ -198,7 +212,7 @@ Medidos en el computador del grupo (WSL, traza del día 26, 102 202 137 paquetes
 | `cambio` con `--exacto`, `T = 60` s | 383 s |
 | `cambio --verif-cache`, `T = 10` s (dos intervalos) | 43 s |
 
-El resto de los tiempos (_completar con los valores medidos_): `experimentos_21.sh` ___, `experimentos_22.sh` ___, `make test` ___. El caso sin caché (`-B 0`) es lento: por eso solo se mide sobre un tramo con `--hasta-q`.
+El tiempo de cada paso del procedimiento completo queda registrado en `resultados/tiempos.txt` al ejecutar `reproducir.sh` (_completar aquí un resumen con esos valores_). El caso sin caché (`-B 0`) es lento: por eso solo se mide sobre un tramo con `--hasta-q`.
 
 ## 10. Notas
 

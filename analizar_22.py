@@ -92,10 +92,16 @@ if ivdf:
         a.grid(alpha=.3); a.legend(fontsize=8)
     plt.tight_layout(); plt.savefig(P("fig_22_L.png"), dpi=150); plt.close()
 
-    fig, a = plt.subplots(figsize=(8, 4))
-    for p in pares:
-        e = rd(f"exacto_{p}_intervalos.csv"); a.plot(e["q"], e["r"], "o-", label=f"r entre dias {p.replace('_',' vs ')}")
+    fig, a = plt.subplots(figsize=(8, 4.6))
+    estilos = [dict(marker="o", ms=9, color="tab:blue", zorder=3),
+               dict(marker="x", ms=8, mew=2, color="tab:orange", zorder=4)]
+    for p, est in zip(pares, estilos):
+        e = rd(f"exacto_{p}_intervalos.csv")
+        a.plot(e["q"], e["r"], linestyle="-", lw=1.2, clip_on=False,
+               label=f"r entre dias {p.replace('_',' vs ')}", **est)
     for d, c in cons.items(): a.plot(c["q"], c["rq"], "--", alpha=.8, label=f"r consecutivo, dia {d}")
-    a.set_xlabel("intervalo q"); a.set_ylabel("r"); a.set_ylim(0, 1); a.grid(alpha=.3); a.legend(fontsize=8)
-    plt.tight_layout(); plt.savefig(P("fig_22_r.png"), dpi=150); plt.close()
+    a.set_xlabel("intervalo q"); a.set_ylabel("r"); a.set_ylim(0, 1.08); a.set_yticks(np.arange(0, 1.01, .2))
+    a.grid(alpha=.3)
+    a.legend(fontsize=8, loc="upper center", bbox_to_anchor=(.5, -0.18), ncol=3)
+    plt.tight_layout(); plt.savefig(P("fig_22_r.png"), dpi=150, bbox_inches="tight"); plt.close()
 print("listo ->", D)

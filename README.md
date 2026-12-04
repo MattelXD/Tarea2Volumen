@@ -216,7 +216,5 @@ El tiempo de cada paso del procedimiento completo queda registrado en `resultado
 
 ## 10. Notas
 
-- **No subir las trazas ni los `.bin`** al repositorio. Se sugiere un `.gitignore` con `*.bin`, `*.pcap*`, `venv/` y los ejecutables.
 - Si `./script.sh` da `Permission denied`: `chmod +x script.sh`. Si da `bad interpreter` por saltos de línea de Windows: `sed -i 's/\r$//' script.sh`.
-- `pcap2bin` descarta IPv6, por lo que los paquetes procesados son algo menos que los del enunciado (en el día 26: 102 202 137 de 106 455 519 frames).
 - Los sketches solo son comparables si tienen el mismo `k`, el mismo `T` y la misma semilla σ. `comparar_dias` lo exige.

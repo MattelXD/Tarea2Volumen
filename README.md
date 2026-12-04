@@ -25,12 +25,11 @@ source venv/bin/activate
 pip install numpy pandas matplotlib tabulate
 ```
 
-Sistema operativo en que se desarrolló: Linux / WSL (Ubuntu). Se asume una máquina **little-endian** (x86-64 o ARM64), igual que `pcap2bin`.
+Sistema operativo en que se desarrolló: Linux / WSL (Ubuntu).
 
 ## 2. Datos
 
-Las trazas **no** se incluyen en el repositorio (cada una ocupa unos 2,5 GB ya convertida). Se descargan de
-<https://mawi.wide.ad.jp/mawi/samplepoint-F/2018/>:
+Las trazas **no** se incluyen en el repositorio . Se descargan de <https://mawi.wide.ad.jp/mawi/samplepoint-F/2018/>:
 
 | Archivo | Día (2018) | Uso |
 |---|---|---|
@@ -38,7 +37,7 @@ Las trazas **no** se incluyen en el repositorio (cada una ocupa unos 2,5 GB ya c
 | `201801261400.pcap.gz` | viernes 26 de enero | Actividades 2.1 y 2.2 |
 | `201801301400.pcap.gz` | martes 30 de enero | Actividad 2.2 (contraste) |
 
-Ubicación esperada: los `.pcap.gz` en la raíz del repositorio (o donde prefiera, ajustando las rutas de los comandos). Los `.bin` convertidos también se dejan en la raíz, con los nombres `traza25.bin`, `traza26.bin` y `traza30.bin`.
+Ubicación esperada: los `.pcap.gz` en la raíz del repositorio. Los `.bin` convertidos también se dejan en la raíz, con los nombres `traza25.bin`, `traza26.bin` y `traza30.bin`.
 
 ### Conversión pcap → binario
 
